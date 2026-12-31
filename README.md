@@ -1,67 +1,88 @@
-# ✦ SummarizeAI – AI-Powered Text Summarizer
+# ✦ ContactAI – AI-Powered Chatbot
 
-A purpose-built AI text summarizer built with **Next.js, React, and the Gemini API**. SummarizeAI accepts articles, notes, and other long-form text, then streams a concise summary directly to the browser.
+A modern, intelligent AI chatbot built with **Node.js, Express.js, JavaScript, and the Google Gemini API**. ContactAI remembers conversation context across turns and delivers fast, helpful responses through a sleek, interactive interface.
+
+## 🌐 Live Demo
+
+[Open ContactAI](https://contactai.onrender.com)
+
+## 📸 Project Preview
+
+A responsive chatbot interface featuring a modern **violet-and-black** theme, optimized for both desktop and mobile screens.
 
 ## ✨ Features
 
-- **Purpose-built workflow** — Dedicated paste-text and summary-output interface (not a generic chatbot).
-- **Streaming AI output** — Summaries stream to the browser in real time.
-- **Server-side Gemini API call** — Your API key is never included in browser code.
-- **Dual-layer validation** — Empty-input and 20,000-character limit checks on both client and server.
-- **Clear UI states** — Visible loading, API error, and empty states.
-- **Copy & responsive layout** — One-click copy summary action built for desktop and mobile.
+- **Google Gemini Integration** — Generates intelligent, context-aware responses.
+- **Multi-Turn Conversation Memory** — Tracks context seamlessly across messages.
+- **Unique Conversation IDs** — Keeps each chat session isolated.
+- **Smart Context Window** — Limits retained context to a maximum of 10 turns per interaction.
+- **Custom System Prompt** — Tailored AI personality and instructions.
+- **Resilient Backend** — Built-in API error handling and request timeout protection.
+- **Responsive UI** — Clean layout across desktop and mobile devices.
+- **Secure Key Management** — API keys loaded strictly through environment variables.
 
 ## 🛠️ Technologies Used
 
 | Technology | Purpose |
 | --- | --- |
-| Next.js | Full-stack framework and server-side API route |
-| React | Frontend UI and interactive state management |
-| Google Gemini API | AI-powered text summarization (`gemini-2.5-flash`) |
-| Git & GitHub | Version control |
-| Vercel | Cloud deployment |
+| **HTML5** | Frontend structure |
+| **CSS3** | Styling and responsive layout |
+| **JavaScript** | Client-side interactions |
+| **Node.js** | Backend runtime |
+| **Express.js** | REST API and static file server |
+| **Google Gemini API** | AI response generation |
+| **dotenv** | Environment variable management |
+| **Git & GitHub** | Version control |
+| **Render** | Cloud hosting and deployment |
 
-## 📋 Requirements
+## 📂 Project Structure
 
-- **Node.js** `20.9` or newer
-- A **Gemini API key** from [Google AI Studio](https://aistudio.google.com/apikey)
+```text
+ContactAI/
+├── public/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+├── server.js
+├── .env              # Local secrets (gitignored)
+├── .env.example      # Placeholder environment template
+├── .gitignore
+├── package.json
+└── package-lock.json
+```
 
-## ⚙️ Installation and Setup (Windows PowerShell)
+## ⚙️ Local Setup
 
-### 1. Open the project
+### 1. Clone the repository
 
-Extract the project ZIP and open the `summarizeai` folder in VS Code.
+```bash
+git clone [https://github.com/LijoFelix/ContactAI.git](https://github.com/LijoFelix/ContactAI.git)
+cd ContactAI
+```
 
 ### 2. Install dependencies
 
-```powershell
+```bash
 npm install
 ```
 
 ### 3. Configure environment variables
 
-Create a local environment file:
-
-```powershell
-Copy-Item .env.example .env.local
-```
-
-Open `.env.local` and replace the placeholder with your key:
+Create a `.env` file in the project root (or copy `.env.example`):
 
 ```env
-GEMINI_API_KEY=your_real_key_here
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_API_KEY=your_gemini_api_key
+PORT=3000
 ```
 
-| Variable | Required | Default | Description |
-| --- | --- | --- | --- |
-| `GEMINI_API_KEY` | Yes | — | Your Gemini API key from Google AI Studio |
-| `GEMINI_MODEL` | No | `gemini-2.5-flash` | Gemini model used for summarization |
+Get your API key from [Google AI Studio](https://aistudio.google.com/apikey).
 
-### 4. Start the application
+> **Note:** Never commit your actual `.env` file or share your API key publicly.
 
-```powershell
-npm run dev
+### 4. Start the server
+
+```bash
+npm start
 ```
 
 ### 5. Open in your browser
@@ -70,58 +91,25 @@ npm run dev
 http://localhost:3000
 ```
 
-Test with a paragraph or article to confirm streaming works.
+## 🧠 How Conversation Memory Works
+
+ContactAI tracks context across messages using **unique conversation IDs** and the **Gemini Interactions API**:
+
+- The backend stores the latest interaction ID and turn count for each active conversation.
+- After **10 turns**, a fresh interaction starts automatically to keep the context window bounded.
+- Conversation state is held in server memory and resets whenever the server restarts.
 
 ## 🔐 Security
 
-- API keys are stored in `.env.local` and used only on the server.
-- Never commit `.env.local` or share your API key.
-- `.gitignore` excludes `.env.local` from version control.
+- API keys are stored exclusively in environment variables.
+- `.env` is excluded from version control via `.gitignore`.
+- `.env.example` contains placeholder values only.
 
-## 📡 API Reference
+## 🚀 Deployment
 
-### `POST /api/summarize`
+ContactAI is deployed on **Render**.
 
-**Request Body**
-
-```json
-{
-  "text": "Text to summarize..."
-}
-```
-
-**Success Response**
-
-- **Content-Type:** `text/plain` (streaming response)
-
-**Error Responses**
-
-Returns JSON with an error message and an appropriate HTTP status code:
-
-| Status | Meaning |
-| --- | --- |
-| `400` | Invalid or empty input |
-| `413` | Input exceeds the 20,000-character limit |
-| `429` | Rate limit exceeded |
-| `502` / `503` | Upstream Gemini API error or service unavailable |
-| `500` | Internal server error |
-
-## 🚀 Deployment (Vercel)
-
-1. Push the extracted project folder to a new public GitHub repository.
-2. Sign in at [Vercel](https://vercel.com) and choose **Add New → Project**.
-3. Import your GitHub repository and keep the detected **Next.js** settings.
-4. Before deploying, add these Environment Variables in **Vercel Project Settings → Environment Variables**:
-   - `GEMINI_API_KEY` = your Gemini API key
-   - `GEMINI_MODEL` = `gemini-2.5-flash` *(optional; this is the default)*
-5. Deploy and open the generated `https://....vercel.app` URL.
-6. Test the live app with valid text, empty input, and a long input. Confirm that a summary streams into the output panel.
-
-> If you change environment variables after deployment, redeploy for the changes to take effect.
-
-## 🤖 AI Usage
-
-This project uses the Gemini API from a server-side Next.js route. If you used an AI assistant to help generate or understand this code, select the honest AI-assisted declaration when submitting the task. Make sure you can explain the frontend flow, server route, environment variable, validation, and streaming implementation.
+**Live URL:** [https://contactai.onrender.com](https://contactai.onrender.com)
 
 ## 👨‍💻 Developer
 
@@ -130,6 +118,3 @@ This project uses the Gemini API from a server-side Next.js route. If you used a
 B.Tech – Information Technology
 
 GitHub: [LijoFelix](https://github.com/LijoFelix)
-## 📄 License
-
-This project is licensed under the MIT License.
